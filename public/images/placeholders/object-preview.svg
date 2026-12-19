@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#14161A"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" stroke="#252830" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="330" y="155" width="140" height="140" rx="8" stroke="#E87A24" stroke-width="3"/>
+  <path d="M330 205H470M330 245H470M380 155V295M420 155V295" stroke="#8A99AD" stroke-width="2"/>
+  <text x="400" y="365" text-anchor="middle" fill="#B8B5AD" font-family="sans-serif" font-size="16" font-weight="600">PREVIEW IN-GAME MAPPING / PARTS [CONTOH]</text>
+</svg>
