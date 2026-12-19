@@ -6,6 +6,7 @@ const NAV_ITEMS = [
     { key: 'mods', label: 'Kelola Mod', href: '/admin/mods' },
     { key: 'categories', label: 'Kelola Kategori', href: '/admin/categories' },
     { key: 'settings', label: 'Pengaturan & Maintenance', href: '/admin/settings' },
+    { key: 'account', label: 'Akun & Password', href: '/admin/account' },
 ];
 
 export default function AdminLayout({ active = 'dashboard', title = 'Admin Maitri Modding', children }) {
@@ -122,8 +123,8 @@ export default function AdminLayout({ active = 'dashboard', title = 'Admin Maitr
                 </div>
             )}
 
-            <div className="flex-1 lg:pl-64 flex flex-col">
-                <main className="flex-1 mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-8 py-8">
+            <div className="flex-1 min-w-0 lg:pl-64 flex flex-col">
+                <main className="flex-1 mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
                     <div className="mb-6">
                         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#f3f2ee]">
                             {title}

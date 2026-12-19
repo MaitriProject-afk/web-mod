@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -7,11 +8,22 @@ use App\Http\Controllers\Admin\ModController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', [PublicController::class, 'home'])->name('home');
 Route::get('/catalog', [PublicController::class, 'catalog'])->name('catalog.index');
 Route::get('/catalog/{slug}', [PublicController::class, 'show'])->name('catalog.show');
 Route::get('/catalog/{slug}/download', [PublicController::class, 'download'])->name('catalog.download');
+
+// Fallback for shared hosting environments where public/storage symlink is disabled
+Route::get('/storage/mods/{path}', function (string $path) {
+    $relativePath = 'mods/' . ltrim($path, '/');
+    if (str_contains($relativePath, '..') || ! Storage::disk('public')->exists($relativePath)) {
+        abort(404);
+    }
+
+    return Storage::disk('public')->response($relativePath);
+})->where('path', '.*');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -37,5 +49,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
         Route::post('/settings/maintenance-toggle', [SettingController::class, 'toggleMaintenance'])
             ->name('settings.maintenance.toggle');
+
+        Route::get('/account', [AccountController::class, 'edit'])->name('account.edit');
+        Route::put('/account/profile', [AccountController::class, 'updateProfile'])->name('account.profile');
+        Route::put('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
     });
 });

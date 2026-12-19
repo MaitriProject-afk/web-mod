@@ -40,4 +40,36 @@ class ExampleTest extends TestCase
         $this->get('/catalog')->assertStatus(503);
         $this->get('/admin/login')->assertStatus(200);
     }
+
+    public function test_admin_can_update_email_and_password(): void
+    {
+        $this->seed();
+        $admin = \App\Models\User::where('email', 'admin@maitrimodding.local')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get('/admin/account')
+            ->assertStatus(200);
+
+        $this->actingAs($admin)
+            ->put('/admin/account/profile', [
+                'name' => 'Owner Maitri',
+                'email' => 'owner@maitrimodding.com',
+                'current_password' => 'maitri12345',
+            ])
+            ->assertRedirect();
+
+        $this->actingAs($admin)
+            ->put('/admin/account/password', [
+                'current_password' => 'maitri12345',
+                'password' => 'newpass12345',
+                'password_confirmation' => 'newpass12345',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('users', [
+            'id' => $admin->id,
+            'email' => 'owner@maitrimodding.com',
+            'name' => 'Owner Maitri',
+        ]);
+    }
 }
