@@ -122,10 +122,16 @@ export default function ModPreview3D({ previewPreset = 'benson', dffUrl = null, 
 
     const [wireframe, setWireframe] = useState(false);
     const [autoRotate, setAutoRotate] = useState(true);
+    const [showWorkshop, setShowWorkshop] = useState(true);
     const [hasInteracted, setHasInteracted] = useState(false);
     const [paintColor, setPaintColor] = useState('#e87a24');
     const [hasCarcolPaint, setHasCarcolPaint] = useState(false);
     const [statusText, setStatusText] = useState('Preview 3D Mod');
+
+    const showWorkshopRef = useRef(true);
+    useEffect(() => {
+        showWorkshopRef.current = showWorkshop;
+    }, [showWorkshop]);
     const [errorText, setErrorText] = useState(null);
 
     useEffect(() => {
@@ -149,18 +155,18 @@ export default function ModPreview3D({ previewPreset = 'benson', dffUrl = null, 
 
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x161a20);
-        scene.fog = new THREE.Fog(0x161a20, 9.5, 18);
+        scene.fog = new THREE.Fog(0x161a20, 12, 24);
 
-        const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-        camera.position.set(3.4, 1.85, 4.1);
+        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+        camera.position.set(3.8, 2.05, 4.5);
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.06;
         controls.enableZoom = true;
-        controls.minDistance = 2.0;
-        controls.maxDistance = 6.8;
-        controls.maxPolarAngle = Math.PI / 2 - 0.05;
+        controls.minDistance = 1.8;
+        controls.maxDistance = 7.8;
+        controls.maxPolarAngle = Math.PI;
         controls.enablePan = false;
         controls.target.set(0, 0.72, 0);
         controls.autoRotate = true;
@@ -172,15 +178,22 @@ export default function ModPreview3D({ previewPreset = 'benson', dffUrl = null, 
         keyLight.position.set(3, 6, 4);
         const rimLight = new THREE.DirectionalLight(0x94a3b8, 1.1);
         rimLight.position.set(-4, 4, -3);
-        const benchLight = new THREE.PointLight(0xfff1d6, 2.4, 10);
-        benchLight.position.set(0, 2.8, 1.5);
+        const benchLight = new THREE.PointLight(0xfff1d6, 2.4, 12);
+        benchLight.position.set(0, 3.2, 1.5);
         scene.add(ambient, keyLight, rimLight, benchLight);
 
         const workshopGroup = new THREE.Group();
+        workshopGroup.scale.setScalar(1.28);
         scene.add(workshopGroup);
 
+        const wallRefs = { back: [], left: [], right: [] };
         const gltfLoader = new GLTFLoader();
         gltfLoader.load('/models/workshop.glb', (gltf) => {
+            gltf.scene.traverse((node) => {
+                if (node.name.startsWith('BackWall')) wallRefs.back.push(node);
+                else if (node.name.startsWith('LeftWall')) wallRefs.left.push(node);
+                else if (node.name.startsWith('RightWall')) wallRefs.right.push(node);
+            });
             workshopGroup.add(gltf.scene);
         });
 
@@ -192,6 +205,19 @@ export default function ModPreview3D({ previewPreset = 'benson', dffUrl = null, 
         const animate = () => {
             frameId = window.requestAnimationFrame(animate);
             controls.update();
+
+            const aboveFloor = camera.position.y >= 0.05;
+            workshopGroup.visible = showWorkshopRef.current && aboveFloor;
+
+            if (workshopGroup.visible) {
+                const showBack = camera.position.z > -3.5;
+                const showLeft = camera.position.x > -4.6;
+                const showRight = camera.position.x < 4.6;
+                wallRefs.back.forEach((n) => { n.visible = showBack; });
+                wallRefs.left.forEach((n) => { n.visible = showLeft; });
+                wallRefs.right.forEach((n) => { n.visible = showRight; });
+            }
+
             renderer.render(scene, camera);
         };
         animate();
@@ -355,6 +381,19 @@ export default function ModPreview3D({ previewPreset = 'benson', dffUrl = null, 
                             />
                         </div>
                     )}
+                    <button
+                        type="button"
+                        onClick={() => setShowWorkshop((prev) => !prev)}
+                        aria-pressed={showWorkshop}
+                        className={`min-h-[44px] px-3 py-2 rounded-md text-xs font-medium border transition-colors ${
+                            showWorkshop
+                                ? 'border-[#e87a24] text-[#e87a24] bg-[#22252c]'
+                                : 'border-[#323642] text-[#f3f2ee] bg-[#181a1f] hover:bg-[#22252c]'
+                        }`}
+                    >
+                        {showWorkshop ? 'Latar: Workshop' : 'Latar: Studio 360°'}
+                    </button>
+
                     <button
                         type="button"
                         onClick={() => setWireframe((prev) => !prev)}
