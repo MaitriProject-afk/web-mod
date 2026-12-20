@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { parseDffBuffer } from '../lib/rwParser';
 
 function buildPresetModel(preset, wireframe) {
@@ -147,34 +148,41 @@ export default function ModPreview3D({ previewPreset = 'benson', dffUrl = null, 
         container.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-        camera.position.set(3.2, 1.55, 3.6);
+        scene.background = new THREE.Color(0x161a20);
+        scene.fog = new THREE.Fog(0x161a20, 9.5, 18);
+
+        const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+        camera.position.set(3.4, 1.85, 4.1);
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.06;
         controls.enableZoom = true;
         controls.minDistance = 2.0;
-        controls.maxDistance = 8.5;
+        controls.maxDistance = 6.8;
+        controls.maxPolarAngle = Math.PI / 2 - 0.05;
         controls.enablePan = false;
-        controls.target.set(0, 0.55, 0);
+        controls.target.set(0, 0.72, 0);
         controls.autoRotate = true;
-        controls.autoRotateSpeed = 2.0;
+        controls.autoRotateSpeed = 1.6;
         controlsRef.current = controls;
 
-        const ambient = new THREE.AmbientLight(0xffffff, 1.0);
-        const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.0);
-        keyLight.position.set(5, 8, 5);
-        const rimLight = new THREE.DirectionalLight(0x94a3b8, 1.2);
-        rimLight.position.set(-5, 4, -4);
-        scene.add(ambient, keyLight, rimLight);
+        const ambient = new THREE.AmbientLight(0xffffff, 1.05);
+        const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.2);
+        keyLight.position.set(3, 6, 4);
+        const rimLight = new THREE.DirectionalLight(0x94a3b8, 1.1);
+        rimLight.position.set(-4, 4, -3);
+        const benchLight = new THREE.PointLight(0xfff1d6, 2.4, 10);
+        benchLight.position.set(0, 2.8, 1.5);
+        scene.add(ambient, keyLight, rimLight, benchLight);
 
-        const ring = new THREE.Mesh(
-            new THREE.RingGeometry(1.85, 1.96, 48),
-            new THREE.MeshBasicMaterial({ color: 0x323642, side: THREE.DoubleSide })
-        );
-        ring.rotation.x = -Math.PI / 2;
-        scene.add(ring);
+        const workshopGroup = new THREE.Group();
+        scene.add(workshopGroup);
+
+        const gltfLoader = new GLTFLoader();
+        gltfLoader.load('/models/workshop.glb', (gltf) => {
+            workshopGroup.add(gltf.scene);
+        });
 
         const root = new THREE.Group();
         rootRef.current = root;
@@ -202,8 +210,16 @@ export default function ModPreview3D({ previewPreset = 'benson', dffUrl = null, 
             window.cancelAnimationFrame(frameId);
             window.removeEventListener('resize', handleResize);
             controls.dispose();
-            ring.geometry.dispose();
-            ring.material.dispose();
+            workshopGroup.traverse((node) => {
+                if (node.geometry) node.geometry.dispose();
+                if (node.material) {
+                    if (Array.isArray(node.material)) {
+                        node.material.forEach((m) => m.dispose());
+                    } else {
+                        node.material.dispose();
+                    }
+                }
+            });
             renderer.dispose();
             if (renderer.domElement.parentNode === container) {
                 container.removeChild(renderer.domElement);
