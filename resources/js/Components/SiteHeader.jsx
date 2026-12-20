@@ -1,7 +1,9 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 
 export default function SiteHeader({ currentPage = 'home' }) {
+    const { site } = usePage().props;
+    const discordUrl = site?.discordUrl || '';
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     useEffect(() => {
@@ -63,6 +65,16 @@ export default function SiteHeader({ currentPage = 'home' }) {
                     >
                         Instalasi
                     </Link>
+                    {discordUrl && (
+                        <a
+                            href={discordUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="py-2 text-[#b8b5ad] hover:text-[#e87a24] transition-colors"
+                        >
+                            Discord
+                        </a>
+                    )}
                     <Link
                         href="/catalog"
                         className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-md text-xs font-semibold transition-colors ${
@@ -113,6 +125,17 @@ export default function SiteHeader({ currentPage = 'home' }) {
                     >
                         Instalasi
                     </Link>
+                    {discordUrl && (
+                        <a
+                            href={discordUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="min-h-[44px] flex items-center px-3 rounded-md text-sm text-[#f3f2ee] hover:bg-[#22252c]"
+                        >
+                            Gabung Discord
+                        </a>
+                    )}
                     <Link
                         href="/catalog"
                         onClick={() => setMobileMenuOpen(false)}

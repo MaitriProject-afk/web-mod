@@ -20,6 +20,7 @@ class SettingController extends Controller
                 'site_name' => $settings['site_name'] ?? 'Maitri Modding',
                 'hero_title' => $settings['hero_title'] ?? '',
                 'hero_subtitle' => $settings['hero_subtitle'] ?? '',
+                'discord_url' => $settings['discord_url'] ?? '',
                 'maintenance_enabled' => ($settings['maintenance_enabled'] ?? '0') === '1',
                 'maintenance_title' => $settings['maintenance_title'] ?? 'Maitri Modding Sedang Maintenance',
                 'maintenance_message' => $settings['maintenance_message'] ?? '',
@@ -34,6 +35,7 @@ class SettingController extends Controller
             'site_name' => ['required', 'string', 'max:80'],
             'hero_title' => ['required', 'string', 'max:180'],
             'hero_subtitle' => ['required', 'string', 'max:400'],
+            'discord_url' => ['nullable', 'url', 'max:255'],
             'maintenance_enabled' => ['boolean'],
             'maintenance_title' => ['required', 'string', 'max:140'],
             'maintenance_message' => ['required', 'string', 'max:500'],
@@ -43,6 +45,7 @@ class SettingController extends Controller
         SiteSetting::setValue('site_name', $data['site_name']);
         SiteSetting::setValue('hero_title', $data['hero_title']);
         SiteSetting::setValue('hero_subtitle', $data['hero_subtitle']);
+        SiteSetting::setValue('discord_url', $data['discord_url'] ?? '');
         SiteSetting::setValue('maintenance_enabled', ($data['maintenance_enabled'] ?? false) ? '1' : '0');
         SiteSetting::setValue('maintenance_title', $data['maintenance_title']);
         SiteSetting::setValue('maintenance_message', $data['maintenance_message']);

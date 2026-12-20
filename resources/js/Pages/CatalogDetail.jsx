@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import ModPreview3D from '../Components/ModPreview3D';
 import SiteHeader from '../Components/SiteHeader';
@@ -7,6 +7,8 @@ import { CATALOG_MODS } from '../data/modsCatalog';
 const MAX_GALLERY_IMAGES = 5;
 
 export default function CatalogDetail({ slug, mod: serverMod = null }) {
+    const { site } = usePage().props;
+    const discordUrl = site?.discordUrl || '';
     const mod = serverMod || CATALOG_MODS.find((item) => item.slug === slug) || null;
     const galleryImages = (mod?.gallery || []).slice(0, MAX_GALLERY_IMAGES);
 
@@ -327,6 +329,25 @@ export default function CatalogDetail({ slug, mod: serverMod = null }) {
                                     )}
                                 </div>
                             </div>
+
+                            {discordUrl && (
+                                <div className="rounded-xl border border-[#252830] bg-[#181a1f] p-5 space-y-3">
+                                    <h2 className="text-sm font-semibold text-[#f3f2ee]">
+                                        Butuh Bantuan Pasang atau Request Mod?
+                                    </h2>
+                                    <p className="text-xs leading-relaxed text-[#b8b5ad]">
+                                        Gabung ke Discord Maitri Modding untuk tanya pemasangan dan info rilis mod terbaru.
+                                    </p>
+                                    <a
+                                        href={discordUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="min-h-[44px] w-full inline-flex items-center justify-center rounded-md border border-[#323642] bg-[#111214] px-4 py-2 text-xs font-semibold text-[#f3f2ee] hover:border-[#e87a24] hover:text-[#e87a24] transition-colors"
+                                    >
+                                        Gabung Discord Maitri Modding
+                                    </a>
+                                </div>
+                            )}
                         </aside>
                     </div>
                 </main>

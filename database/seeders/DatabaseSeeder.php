@@ -179,6 +179,7 @@ class DatabaseSeeder extends Seeder
             'site_name' => 'Maitri Modding',
             'hero_title' => 'Aset 3D MaitriProject untuk GTA San Andreas dan SA-MP.',
             'hero_subtitle' => 'Karya 3D dari Blender yang dioptimalkan ke format .dff dan .txd, dilengkapi skrip CLEO dan ASI pendukung untuk client maupun server SA-MP.',
+            'discord_url' => '',
             'maintenance_enabled' => '0',
             'maintenance_title' => 'Maitri Modding Sedang Maintenance',
             'maintenance_message' => 'Kami sedang memperbarui katalog mod dan aset 3D. Silakan kembali beberapa saat lagi.',

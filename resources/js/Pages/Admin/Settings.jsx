@@ -6,6 +6,7 @@ export default function Settings({ settings }) {
         site_name: settings.site_name || 'Maitri Modding',
         hero_title: settings.hero_title || '',
         hero_subtitle: settings.hero_subtitle || '',
+        discord_url: settings.discord_url || '',
         maintenance_enabled: Boolean(settings.maintenance_enabled),
         maintenance_title: settings.maintenance_title || 'Maitri Modding Sedang Maintenance',
         maintenance_message: settings.maintenance_message || '',
@@ -130,6 +131,24 @@ export default function Settings({ settings }) {
                             onChange={(e) => setData('hero_subtitle', e.target.value)}
                             className="w-full rounded-md border border-[#323642] bg-[#111214] px-3 py-2 text-sm text-[#f3f2ee]"
                         />
+                    </div>
+
+                    <div>
+                        <label htmlFor="discord-url" className="block text-xs font-medium text-[#b8b5ad] mb-1">
+                            Link Invite Discord Komunitas (Opsional)
+                        </label>
+                        <input
+                            id="discord-url"
+                            type="url"
+                            value={data.discord_url}
+                            onChange={(e) => setData('discord_url', e.target.value)}
+                            placeholder="https://discord.gg/kode-invite-anda"
+                            className="w-full min-h-[44px] rounded-md border border-[#323642] bg-[#111214] px-3 py-2 text-sm text-[#f3f2ee]"
+                        />
+                        <p className="mt-1 text-xs text-[#b8b5ad]">
+                            Jika diisi, tombol dan ajakan gabung Discord akan otomatis tampil di Header, Beranda, Detail Mod, dan halaman Maintenance.
+                        </p>
+                        {errors.discord_url && <p className="mt-1 text-xs text-red-400">{errors.discord_url}</p>}
                     </div>
                 </div>
 

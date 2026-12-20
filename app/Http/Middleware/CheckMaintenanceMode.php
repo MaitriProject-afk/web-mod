@@ -30,6 +30,7 @@ class CheckMaintenanceMode
                     'Kami sedang memperbarui katalog mod dan aset 3D. Silakan kembali beberapa saat lagi.'
                 ),
                 'eta' => SiteSetting::getValue('maintenance_eta', ''),
+                'discordUrl' => SiteSetting::getValue('discord_url', ''),
             ])->toResponse($request)->setStatusCode(503);
         }
 

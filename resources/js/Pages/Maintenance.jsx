@@ -4,6 +4,7 @@ export default function Maintenance({
     title = 'Maitri Modding Sedang Maintenance',
     message = 'Kami sedang memperbarui katalog mod dan aset 3D. Silakan kembali beberapa saat lagi.',
     eta = '',
+    discordUrl = '',
 }) {
     return (
         <>
@@ -33,8 +34,19 @@ export default function Maintenance({
                         </div>
                     )}
 
-                    <div className="mt-6 pt-5 border-t border-[#252830] flex items-center justify-between text-xs text-[#b8b5ad]">
-                        <span>Akses publik ditutup sementara</span>
+                    <div className="mt-6 pt-5 border-t border-[#252830] flex flex-wrap items-center justify-between gap-3 text-xs text-[#b8b5ad]">
+                        {discordUrl ? (
+                            <a
+                                href={discordUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[#e87a24] hover:underline underline-offset-4 font-medium"
+                            >
+                                Pantau Update di Discord
+                            </a>
+                        ) : (
+                            <span>Akses publik ditutup sementara</span>
+                        )}
                         <Link href="/admin/login" className="text-[#f3f2ee] hover:text-[#e87a24] underline underline-offset-4">
                             Login Admin
                         </Link>

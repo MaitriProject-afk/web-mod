@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,8 +36,18 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $discordUrl = '';
+        try {
+            $discordUrl = SiteSetting::getValue('discord_url', '') ?? '';
+        } catch (\Throwable) {
+            $discordUrl = '';
+        }
+
         return [
             ...parent::share($request),
+            'site' => [
+                'discordUrl' => $discordUrl,
+            ],
             'auth' => [
                 'user' => $request->user() ? [
                     'id' => $request->user()->id,

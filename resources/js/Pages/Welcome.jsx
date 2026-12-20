@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import ModViewport3D from '../Components/ModViewport3D';
 import SiteHeader from '../Components/SiteHeader';
@@ -69,6 +69,8 @@ export default function Welcome({
     siteSettings = {},
     initialError = null,
 }) {
+    const { site } = usePage().props;
+    const discordUrl = site?.discordUrl || '';
     const [activeCategory, setActiveCategory] = useState('Semua');
     const [activeWorkflow, setActiveWorkflow] = useState('blender');
     const [activeInstallTab, setActiveInstallTab] = useState('modloader');
@@ -414,6 +416,34 @@ export default function Welcome({
                             </div>
                         </div>
                     </section>
+
+                    {discordUrl && (
+                        <section className="reveal-section border-t border-[#252830] bg-[#14161a] py-14">
+                            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                                <div className="rounded-xl border border-[#2d313a] bg-[#181a1f] p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                                    <div className="max-w-xl">
+                                        <span className="text-xs font-semibold text-[#e87a24]">
+                                            Komunitas Discord Maitri Modding
+                                        </span>
+                                        <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#f3f2ee]">
+                                            Ikuti update rilis mod dan diskusi SA-MP
+                                        </h2>
+                                        <p className="mt-2 text-sm leading-relaxed text-[#b8b5ad]">
+                                            Gabung ke server Discord untuk mendapatkan info rilis mod terbaru, tanya cara pasang `.dff`/`.txd`, dan kirim permintaan mod 3D.
+                                        </p>
+                                    </div>
+                                    <a
+                                        href={discordUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-md bg-[#e87a24] text-[#111214] text-sm font-semibold hover:bg-[#f28c38] shrink-0"
+                                    >
+                                        Gabung Server Discord
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+                    )}
                 </main>
 
                 <footer className="border-t border-[#252830] bg-[#111214] py-8">
@@ -432,6 +462,16 @@ export default function Welcome({
                             <a href="#specs" className="hover:text-[#f3f2ee] transition-colors">
                                 Instalasi
                             </a>
+                            {discordUrl && (
+                                <a
+                                    href={discordUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-[#e87a24] transition-colors"
+                                >
+                                    Discord
+                                </a>
+                            )}
                         </div>
                     </div>
                 </footer>
